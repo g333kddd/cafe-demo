@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mocca & Crumb — кофейня (демо-сайт)</title>
+<meta name="description" content="Пример сайта для кофейни: меню, бронь столика, контакты. Демо от maxim_grudko.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ef;--ink:#2a1d14;--mut:#7d6a5a;--acc:#c2692f;--acc2:#7a3e1d;--card:#fff;--line:#eadfd2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:var(--ink);color:#f6e7d6;font-size:13px;text-align:center;padding:7px 12px}
+.demo b{color:#ffb870}
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:24px;letter-spacing:-.02em}
+.logo span{color:var(--acc)}
+.links{display:flex;gap:26px;font-weight:600;font-size:15px}
+.links a:hover{color:var(--acc)}
+.right{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 11px;font:600 13px Inter;cursor:pointer;color:var(--mut)}
+.lang button.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;border:0;cursor:pointer;font-size:15px;transition:.2s}
+.btn:hover{background:var(--acc2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.15),rgba(20,12,6,.78))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:70px}
+.kick{display:inline-block;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:18px}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(42px,7vw,84px);line-height:1;letter-spacing:-.02em;max-width:780px}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:560px;margin:18px 0 28px;opacity:.92}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff;border-color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-44px;position:relative;z-index:5}
+.fact{background:var(--card);border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px rgba(42,29,20,.08)}
+.fact b{display:block;font-size:17px}.fact span{color:var(--mut);font-size:14px}
+section{padding:84px 0}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(32px,4.5vw,48px);letter-spacing:-.02em;line-height:1.05}
+.lead{color:var(--mut);font-size:18px;max-width:560px;margin-top:12px}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.about img{width:100%;height:440px;object-fit:cover;border-radius:24px}
+.about ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.about li{display:flex;gap:12px;align-items:flex-start}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;background:#f3e2d1;color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 22px}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font:600 15px Inter;cursor:pointer}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.item{display:flex;gap:16px;align-items:center;background:#fff;border-radius:18px;padding:12px;border:1px solid var(--line)}
+.item img{width:88px;height:88px;border-radius:14px;object-fit:cover;flex:none}
+.item .n{flex:1}.item h3{font-size:17px}.item p{color:var(--mut);font-size:14px}
+.price{font-weight:800;color:var(--acc);font-size:18px;white-space:nowrap}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px;margin-top:30px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.gal img:first-child{grid-row:span 2}
+.book{background:var(--ink);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.book .lead{color:#d8c6b4}
+form{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #4b3a2e;background:#36271c;color:#fff;font:500 15px Inter}
+input::placeholder,textarea::placeholder{color:#a8927f}
+.ok{display:none;background:#2f6b3f;padding:14px;border-radius:12px;font-weight:600}
+.contacts{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin-top:30px}
+.ccard{background:#fff;border-radius:20px;padding:26px;border:1px solid var(--line);display:grid;gap:16px}
+.ccard small{color:var(--mut);display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.map{border-radius:20px;overflow:hidden;min-height:320px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0;min-height:320px}
+footer{padding:36px 0 90px;color:var(--mut);font-size:14px;text-align:center}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none}
+@media(max-width:860px){
+ .links{display:none}
+ .facts,.about,.menu,.book,.contacts{grid-template-columns:1fr}
+ .about img{height:300px}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}
+ .gal img:first-child{grid-column:span 2;grid-row:auto}
+ .book{padding:28px}
+ .row{grid-template-columns:1fr}
+ .fab{display:inline-flex;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+ .right .btn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo" data-i18n="demo">Это <b>пример сайта</b> для кофейни. Такой же — с вашим меню, фото и контактами — за 3 дня.</div>
+<header><div class="wrap nav">
+ <a class="logo" href="#">Mocca<span>&</span>Crumb</a>
+ <nav class="links"><a href="#about" data-i18n="n1">О нас</a><a href="#menu" data-i18n="n2">Меню</a><a href="#gallery" data-i18n="n3">Атмосфера</a><a href="#contacts" data-i18n="n4">Контакты</a></nav>
+ <div class="right">
+  <div class="lang"><button class="on" data-l="ru">RU</button><button data-l="ro">RO</button></div>
+  <a class="btn" href="#book" data-i18n="cta">Забронировать</a>
+ </div>
+</div></header>
+
+<section class="hero" style="padding:0">
+ <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1800&q=75" alt="">
+ <div class="wrap">
+  <div class="kick" data-i18n="kick">Открыто сегодня · 8:00 — 21:00</div>
+  <h1 data-i18n="h1">Свежий кофе и выпечка каждое утро</h1>
+  <p data-i18n="hp">Specialty-кофе, круассаны из своей пекарни и тихое место, где хочется остаться подольше.</p>
+  <div class="btns"><a class="btn" href="#book" data-i18n="cta2">Забронировать столик</a><a class="btn ghost" href="#menu" data-i18n="cta3">Смотреть меню</a></div>
+ </div>
+</section>
+
+<div class="wrap"><div class="facts">
+ <div class="fact"><b data-i18n="f1">Ул. Примерная, 12</b><span data-i18n="f1s">5 минут от центра</span></div>
+ <div class="fact"><b data-i18n="f2">Каждый день 8:00–21:00</b><span data-i18n="f2s">Завтраки до 12:00</span></div>
+ <div class="fact"><b>+373 600 00 000</b><span data-i18n="f3s">Звонок, Telegram, WhatsApp</span></div>
+</div></div>
+
+<section id="about"><div class="wrap about">
+ <div>
+  <h2 data-i18n="ah">Маленькая кофейня с большой любовью к деталям</h2>
+  <p class="lead" data-i18n="al">Обжариваем зерно небольшими партиями, печём каждое утро и помним, как вы любите свой капучино.</p>
+  <ul>
+   <li><span class="dot">✓</span><span data-i18n="a1">Зерно свежей обжарки — Колумбия, Эфиопия, Бразилия</span></li>
+   <li><span class="dot">✓</span><span data-i18n="a2">Выпечка своего производства, без заморозки</span></li>
+   <li><span class="dot">✓</span><span data-i18n="a3">Растительное молоко без доплаты</span></li>
+   <li><span class="dot">✓</span><span data-i18n="a4">Wi-Fi и розетки — можно работать с ноутбуком</span></li>
+  </ul>
+ </div>
+ <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1000&q=75" alt="">
+</div></section>
+
+<section id="menu" style="padding-top:20px"><div class="wrap">
+ <h2 data-i18n="mh">Меню</h2>
+ <p class="lead" data-i18n="ml">Цены в леях. Меню обновляется само — владелец меняет его за минуту.</p>
+ <div class="tabs">
+  <button class="tab on" data-c="coffee" data-i18n="t1">Кофе</button>
+  <button class="tab" data-c="bake" data-i18n="t2">Выпечка</button>
+  <button class="tab" data-c="brk" data-i18n="t3">Завтраки</button>
+ </div>
+ <div class="menu" id="menuList"></div>
+</div></section>
+
+<section id="gallery" style="padding-top:20px"><div class="wrap">
+ <h2 data-i18n="gh">Атмосфера</h2>
+ <div class="gal">
+  <img src="https://images.unsplash.com/photo-1565650839149-2c48a094196c?auto=format&fit=crop&w=1200&q=75" alt="">
+  <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?auto=format&fit=crop&w=600&q=75" alt="">
+  <img src="https://images.unsplash.com/photo-1545418314-7ce0b9b53901?auto=format&fit=crop&w=600&q=75" alt="">
+  <img src="https://images.unsplash.com/photo-1593443320739-77f74939d0da?auto=format&fit=crop&w=600&q=75" alt="">
+  <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=75" alt="">
+ </div>
+</div></section>
+
+<section id="book"><div class="wrap"><div class="book">
+ <div>
+  <h2 data-i18n="bh">Забронируйте столик</h2>
+  <p class="lead" data-i18n="bl">Заявка сразу приходит владельцу в Telegram. Мы подтвердим бронь в течение 10 минут.</p>
+ </div>
+ <form id="f">
+  <div class="row"><input required data-ph="p1" placeholder="Ваше имя"><input required type="tel" data-ph="p2" placeholder="Телефон"></div>
+  <div class="row"><input required type="date"><input required type="time" value="10:00"></div>
+  <select><option data-i18n="g1">2 гостя</option><option data-i18n="g2">3–4 гостя</option><option data-i18n="g3">5+ гостей</option></select>
+  <textarea rows="3" data-ph="p3" placeholder="Комментарий (необязательно)"></textarea>
+  <button class="btn" type="submit" data-i18n="bs">Отправить заявку</button>
+  <div class="ok" id="ok" data-i18n="ok">Готово! В демо-версии заявка никуда не уходит — на вашем сайте она придёт вам в Telegram.</div>
+ </form>
+</div></div></section>
+
+<section id="contacts" style="padding-top:20px"><div class="wrap">
+ <h2 data-i18n="ch">Как нас найти</h2>
+ <div class="contacts">
+  <div class="ccard">
+   <div><small data-i18n="c1">Адрес</small><b data-i18n="f1">Ул. Примерная, 12</b></div>
+   <div><small data-i18n="c2">Часы работы</small><b data-i18n="f2">Каждый день 8:00–21:00</b></div>
+   <div><small data-i18n="c3">Телефон</small><b>+373 600 00 000</b></div>
+   <div><small>Instagram</small><b>@mocca.crumb</b></div>
+   <a class="btn" href="#book" data-i18n="cta2">Забронировать столик</a>
+  </div>
+  <div class="map"><iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=28.82%2C47.015%2C28.85%2C47.03&layer=mapnik"></iframe></div>
+ </div>
+</div></section>
+
+<footer data-i18n="ft">© Mocca & Crumb — демо-сайт. Сделано maxim_grudko · сайт для вашего заведения за 3 дня</footer>
+<a class="btn fab" href="#book" data-i18n="cta">Забронировать</a>
+
+<script>
+const IMG=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=300&q=70`;
+const M={
+ coffee:[["1497636577773-f1231844b336","Капучино","Cappuccino","Двойной эспрессо, молоко","Espresso dublu, lapte",38],
+  ["1593443320739-77f74939d0da","Флэт уайт","Flat white","Насыщенный, меньше молока","Intens, mai puțin lapte",42],
+  ["1541167760496-1628856ab772","Раф ванильный","Raf vanilie","Сливки, ваниль","Frișcă, vanilie",48],
+  ["1545418314-7ce0b9b53901","Фильтр-кофе","Cafea la filtru","Эфиопия, ягодные ноты","Etiopia, note de fructe",40]],
+ bake:[["1555507036-ab1f4038808a","Круассан","Croissant","Сливочное масло, печём утром","Unt, copt dimineața",30],
+  ["1578985545062-69928b1d9587","Шоколадный торт","Tort de ciocolată","Домашний, кусочек","De casă, o felie",55],
+  ["1509440159596-0249088772ff","Синнабон","Cinnabon","Корица, сливочный крем","Scorțișoară, cremă",45],
+  ["1558961363-fa8fdf82db35","Печенье","Fursecuri","Шоколад, 2 шт.","Ciocolată, 2 buc.",25]],
+ brk:[["1525351484163-7529414344d8","Сырники","Clătite de brânză","Сметана, ягоды","Smântână, fructe",65],
+  ["1482049016688-2d3e1b311543","Тост с авокадо","Toast cu avocado","Яйцо пашот, зелень","Ou poșat, verdeață",85],
+  ["1533089860892-a7c6f0a88666","Омлет","Omletă","Сыр, томаты, тост","Brânză, roșii, toast",70],
+  ["1495214783159-3503fd1b572d","Гранола","Granola","Йогурт, мёд, фрукты","Iaurt, miere, fructe",60]]};
+const T={ro:{demo:"Acesta este un <b>exemplu de site</b> pentru cafenea. Unul la fel — cu meniul, pozele și contactele voastre — în 3 zile.",n1:"Despre noi",n2:"Meniu",n3:"Atmosfera",n4:"Contacte",cta:"Rezervă",kick:"Deschis azi · 8:00 — 21:00",h1:"Cafea proaspătă și patiserie în fiecare dimineață",hp:"Cafea de specialitate, croissante din brutăria noastră și un loc liniștit unde vrei să rămâi.",cta2:"Rezervă o masă",cta3:"Vezi meniul",f1:"Str. Exemplu, 12",f1s:"5 minute de centru",f2:"Zilnic 8:00–21:00",f2s:"Mic dejun până la 12:00",f3s:"Apel, Telegram, WhatsApp",ah:"O cafenea mică cu mare atenție la detalii",al:"Prăjim boabele în loturi mici, coacem în fiecare dimineață și ținem minte cum îți place cappuccino-ul.",a1:"Boabe proaspăt prăjite — Columbia, Etiopia, Brazilia",a2:"Patiserie proprie, fără congelare",a3:"Lapte vegetal fără cost suplimentar",a4:"Wi-Fi și prize — poți lucra la laptop",mh:"Meniu",ml:"Prețuri în lei. Proprietarul schimbă meniul într-un minut.",t1:"Cafea",t2:"Patiserie",t3:"Mic dejun",gh:"Atmosfera",bh:"Rezervă o masă",bl:"Cererea ajunge imediat la proprietar în Telegram. Confirmăm în 10 minute.",g1:"2 persoane",g2:"3–4 persoane",g3:"5+ persoane",bs:"Trimite cererea",ok:"Gata! În demo cererea nu se trimite — pe site-ul vostru ea vine în Telegram.",ch:"Cum ne găsiți",c1:"Adresa",c2:"Program",c3:"Telefon",ft:"© Mocca & Crumb — site demo. Realizat de maxim_grudko · site pentru localul tău în 3 zile",p1:"Numele",p2:"Telefon",p3:"Comentariu (opțional)"}};
+const RU={};document.querySelectorAll('[data-i18n]').forEach(e=>RU[e.dataset.i18n]=e.innerHTML);
+document.querySelectorAll('[data-ph]').forEach(e=>RU[e.dataset.ph]=e.placeholder);
+let L='ru',C='coffee';
+function render(){document.getElementById('menuList').innerHTML=M[C].map(i=>`<div class="item"><img loading="lazy" src="${IMG(i[0])}" alt=""><div class="n"><h3>${L=='ru'?i[1]:i[2]}</h3><p>${L=='ru'?i[3]:i[4]}</p></div><div class="price">${i[5]} ${L=='ru'?'лей':'lei'}</div></div>`).join('')}
+function setL(l){L=l;const d=l=='ru'?RU:T.ro;document.documentElement.lang=l;
+ document.querySelectorAll('[data-i18n]').forEach(e=>{if(d[e.dataset.i18n])e.innerHTML=d[e.dataset.i18n]});
+ document.querySelectorAll('[data-ph]').forEach(e=>{if(d[e.dataset.ph])e.placeholder=d[e.dataset.ph]});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));render()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{C=b.dataset.c;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x==b));render()});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
+const d=document.querySelector('input[type=date]');d.value=new Date(Date.now()+864e5).toISOString().slice(0,10);
+render();
+</script>
+</body>
+</html>

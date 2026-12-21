@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Layer — авторские торты на заказ (демо-сайт)</title>
+<meta name="description" content="Пример сайта для кондитера: каталог тортов, начинки, цены, заказ в WhatsApp.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7f5;--ink:#3a1f2b;--mut:#8b6b77;--acc:#e0577f;--acc2:#b83a61;--line:#f3dde3}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:var(--ink);color:#fde8ee;font-size:13px;text-align:center;padding:7px 12px}.demo b{color:#ff9fbb}
+header{position:sticky;top:0;z-index:20;background:rgba(255,247,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:24px}.logo span{color:var(--acc)}
+.links{display:flex;gap:26px;font-weight:600;font-size:15px}.links a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-size:15px;transition:.2s}
+.btn:hover{background:var(--acc2)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.wa{background:#25d366}.wa:hover{background:#1da851}
+.hero{padding:56px 0 40px}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.kick{display:inline-block;background:#fde3ea;color:var(--acc2);padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;margin-bottom:16px}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:19px;color:var(--mut);margin:18px 0 26px;max-width:480px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.himg{position:relative}.himg img{width:100%;height:520px;object-fit:cover;border-radius:32px}
+.badge{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 40px rgba(58,31,43,.15)}
+.badge b{display:block;font-size:22px}.badge span{color:var(--mut);font-size:13px}
+section{padding:72px 0}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,4.5vw,46px);line-height:1.05}
+.lead{color:var(--mut);font-size:18px;margin-top:10px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.card img{width:100%;height:240px;object-fit:cover}
+.card .b{padding:18px}.card h3{font-size:19px}.card p{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;color:var(--acc);font-size:18px}
+.fill{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.f i{display:block;width:36px;height:36px;border-radius:50%;margin-bottom:10px}
+.f b{display:block}.f span{color:var(--mut);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;counter-reset:s}
+.st{background:var(--ink);color:#fff;border-radius:20px;padding:22px;position:relative}
+.st:before{counter-increment:s;content:counter(s);font-family:Fraunces,serif;font-size:40px;color:#ff9fbb;display:block;line-height:1;margin-bottom:10px}
+.st span{color:#e6cbd3;font-size:14px}
+.order{background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+form{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fffafb;font:500 15px Inter;color:var(--ink)}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.r{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}.r p{font-size:15px}.r b{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+.stars{color:#f5a524;letter-spacing:2px}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media(max-width:860px){.links{display:none}.hero .wrap,.order{grid-template-columns:1fr}.himg img{height:360px}.badge{left:12px}
+.grid,.rev{grid-template-columns:1fr}.fill,.steps{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.order{padding:24px}}
+</style>
+</head>
+<body>
+<div class="demo">Это <b>пример сайта</b> для кондитера. Такой же — с вашими тортами, ценами и WhatsApp — за 3 дня.</div>
+<header><div class="wrap nav">
+ <a class="logo" href="#">Sweet<span>·</span>Layer</a>
+ <nav class="links"><a href="#cakes">Торты</a><a href="#fill">Начинки</a><a href="#how">Как заказать</a><a href="#order">Заказ</a></nav>
+ <a class="btn" href="#order">Заказать торт</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <div>
+  <div class="kick">Принимаем заказы на январь</div>
+  <h1>Торты, которые <em>запомнят</em> гости</h1>
+  <p>Авторские торты, бенто и десерты на дни рождения, свадьбы и крестины. Только натуральные сливки и масло.</p>
+  <div class="btns"><a class="btn" href="#order">Рассчитать стоимость</a><a class="btn wa" href="#order">Написать в WhatsApp</a></div>
+ </div>
+ <div class="himg"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=75" alt="">
+  <div class="badge"><b>500+ тортов</b><span>за последний год</span></div></div>
+</div></section>
+
+<section id="cakes" style="padding-top:20px"><div class="wrap">
+ <h2>Популярные торты</h2>
+ <p class="lead">Цена за килограмм. Декор и надписи — по вашему желанию.</p>
+ <div class="grid">
+  <div class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=700&q=70" alt=""><div class="b"><h3>Бенто-торт</h3><p>~450 г, на 2–3 человека, надпись в подарок</p><div class="row"><span class="price">от 250 руб.</span><a class="btn ghost" href="#order">Заказать</a></div></div></div>
+  <div class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=70" alt=""><div class="b"><h3>Торт на день рождения</h3><p>От 2 кг, ягоды, шоколад, фигурки</p><div class="row"><span class="price">от 230 руб./кг</span><a class="btn ghost" href="#order">Заказать</a></div></div></div>
+  <div class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=700&q=70" alt=""><div class="b"><h3>Свадебный торт</h3><p>Ярусы, живые цветы, дегустация</p><div class="row"><span class="price">от 260 руб./кг</span><a class="btn ghost" href="#order">Заказать</a></div></div></div>
+ </div>
+</div></section>
+
+<section id="fill" style="padding-top:20px"><div class="wrap">
+ <h2>Начинки</h2>
+ <div class="fill">
+  <div class="f"><i style="background:#5b3426"></i><b>Сникерс</b><span>Шоколад, арахис, карамель</span></div>
+  <div class="f"><i style="background:#e9446a"></i><b>Клубника-сливки</b><span>Ванильный бисквит, ягоды</span></div>
+  <div class="f"><i style="background:#f2c14e"></i><b>Манго-маракуйя</b><span>Лёгкий, с кислинкой</span></div>
+  <div class="f"><i style="background:#8a1c2b"></i><b>Красный бархат</b><span>Крем-чиз, вишня</span></div>
+ </div>
+</div></section>
+
+<section id="how" style="padding-top:20px"><div class="wrap">
+ <h2>Как заказать</h2>
+ <div class="steps">
+  <div class="st"><b>Выберите торт</b><br><span>или пришлите фото-идею</span></div>
+  <div class="st"><b>Согласуем детали</b><br><span>вес, начинка, декор, дата</span></div>
+  <div class="st"><b>Предоплата 50%</b><br><span>бронируем дату за вами</span></div>
+  <div class="st"><b>Забираете торт</b><br><span>или доставка по городу</span></div>
+ </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+ <h2>Отзывы</h2>
+ <div class="rev">
+  <div class="r"><div class="stars">★★★★★</div><p>Торт на юбилей мамы — все гости спрашивали, где заказывали!</p><b>Ирина</b></div>
+  <div class="r"><div class="stars">★★★★★</div><p>Бенто на день рождения парня, очень красиво и вкусно.</p><b>Алина</b></div>
+  <div class="r"><div class="stars">★★★★★</div><p>Заказываем уже третий раз, всегда вовремя.</p><b>Сергей</b></div>
+ </div>
+ <p class="lead" style="font-size:13px;margin-top:12px">* Отзывы в демо — примеры. На вашем сайте будут настоящие отзывы ваших клиентов.</p>
+</div></section>
+
+<section id="order"><div class="wrap"><div class="order">
+ <div><h2>Заказать торт</h2><p class="lead">Заполните форму — заявка сразу откроется в WhatsApp кондитера с готовым текстом.</p></div>
+ <form id="f">
+  <div class="two"><input required id="n" placeholder="Ваше имя"><input required id="d" type="date"></div>
+  <div class="two"><select id="t"><option>Бенто-торт</option><option>Торт на день рождения</option><option>Свадебный торт</option><option>Десерты</option></select>
+  <select id="w"><option>1 кг</option><option>2 кг</option><option>3 кг</option><option>4+ кг</option></select></div>
+  <select id="fl"><option>Сникерс</option><option>Клубника-сливки</option><option>Манго-маракуйя</option><option>Красный бархат</option></select>
+  <textarea id="c" rows="3" placeholder="Пожелания по декору, надпись"></textarea>
+  <button class="btn wa" type="submit">Отправить в WhatsApp</button>
+  <p id="ok" style="display:none;font-weight:600;color:#1da851">В демо WhatsApp не открывается — на вашем сайте заявка придёт вам с этим текстом.</p>
+ </form>
+</div></div></section>
+
+<footer>© Sweet Layer — демо-сайт. Сделано maxim_grudko · сайт для кондитера за 3 дня</footer>
+<a class="btn wa fab" href="#order">WhatsApp</a>
+<script>
+document.getElementById('d').value=new Date(Date.now()+5*864e5).toISOString().slice(0,10);
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
+</script>
+</body>
+</html>

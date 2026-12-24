@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maybe Coffee — кофе и выпечка, Кишинёв</title>
+<meta name="description" content="Maybe Coffee — кофейня на Hristo Botev 11/1, Кишинёв. Кофе illy, чай Dammann, лимонады и выпечка. Закажите на вынос онлайн.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f2a1d;--green2:#163a28;--card:#1b4430;--gold:#c9a45c;--gold2:#e4c98a;--cream:#f4ecdc;--muted:#b9c4b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--green);color:var(--cream);line-height:1.5;padding-bottom:90px}
+a{color:inherit}
+.demo{background:var(--gold);color:var(--green);text-align:center;font-size:13px;padding:6px 10px;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:rgba(15,42,29,.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,164,92,.25)}
+.nav{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:2px;color:var(--gold2);text-decoration:none}
+.badge{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:16px}
+.nav nav a{margin-left:16px;font-size:14px;color:var(--muted);text-decoration:none}
+.nav nav a:hover{color:var(--gold2)}
+@media(max-width:600px){.nav nav{display:none}}
+.hero{max-width:980px;margin:auto;padding:70px 18px 50px;text-align:center}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,9vw,84px);letter-spacing:4px;color:var(--gold2);font-weight:600;line-height:1}
+.hero p.sub{font-size:20px;margin:14px 0 6px;font-family:'Cormorant Garamond',serif;font-style:italic}
+.hero p.addr{color:var(--muted);font-size:15px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{background:var(--gold);color:var(--green);border:0;border-radius:30px;padding:14px 26px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.feat{max-width:980px;margin:0 auto 30px;padding:0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.feat div{background:var(--green2);border:1px solid rgba(201,164,92,.2);border-radius:14px;padding:16px;font-size:14px;color:var(--muted)}
+.feat b{display:block;color:var(--gold2);font-size:16px;margin-bottom:4px}
+section{max-width:980px;margin:auto;padding:40px 18px}
+h2{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--gold2);text-align:center;margin-bottom:6px}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-bottom:22px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tab{background:var(--green2);border:1px solid rgba(201,164,92,.3);color:var(--cream);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:14px}
+.tab.on{background:var(--gold);color:var(--green);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.item{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(201,164,92,.15)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item h3{font-size:17px;font-weight:600}
+.item .pr{color:var(--gold2);font-weight:600;white-space:nowrap}
+.item p{color:var(--muted);font-size:13px;flex:1}
+.qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:18px;cursor:pointer}
+.qty .add{width:auto;border-radius:20px;padding:0 16px;font-size:14px;background:var(--gold);color:var(--green);border:0;font-weight:600}
+.qty span{min-width:18px;text-align:center}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center}
+.about p{color:var(--muted);margin-bottom:10px}
+.map{border-radius:14px;overflow:hidden;border:1px solid rgba(201,164,92,.3);height:280px}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.3)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 18px;border-top:1px solid rgba(201,164,92,.2)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--gold);color:var(--green);display:none;align-items:center;justify-content:space-between;padding:14px 20px;font-weight:600;cursor:pointer;box-shadow:0 -4px 20px rgba(0,0,0,.4)}
+.cartbar.show{display:flex}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.sheet{background:var(--green2);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px;border:1px solid rgba(201,164,92,.3)}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:20px}}
+.sheet h3{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold2);margin-bottom:10px}
+.line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(201,164,92,.2);font-size:14px}
+.total{display:flex;justify-content:space-between;font-weight:600;margin:12px 0 16px;color:var(--gold2)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(201,164,92,.35);background:var(--green);color:var(--cream);font:inherit}
+.err{color:#ff9b8a;font-size:13px;margin-top:8px;min-height:18px}
+.close{float:right;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer}
+.ok{text-align:center;padding:20px 0}
+.ok .big{font-size:48px}
+.tg{background:#0f2a1d;border:1px solid var(--gold);border-radius:12px;padding:12px;font-size:13px;text-align:left;white-space:pre-wrap;margin:14px 0;color:var(--cream)}
+</style>
+</head>
+<body>
+<div class="demo">Демо-версия сайта для Maybe Coffee · цены и фото для примера — подставим ваши</div>
+<header><div class="nav">
+<a class="logo" href="#"><span class="badge">☕</span>MAYBE COFFEE</a>
+<nav><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+
+<div class="hero">
+<h1>MAYBE<br>COFFEE</h1>
+<p class="sub">любовь с первого глотка</p>
+<p class="addr">coffee &amp; bakery · Кишинёв, Hristo Botev 11/1</p>
+<div class="btns">
+<a class="btn" href="#menu">Заказать на вынос</a>
+<a class="btn ghost" href="#contacts">Как нас найти</a>
+</div>
+</div>
+
+<div class="feat">
+<div><b>Кофе illy</b>100% арабика, эспрессо и альтернатива</div>
+<div><b>Чай Dammann</b>французский чайный дом с 1692 года</div>
+<div><b>Заказ на вынос</b>выберите напитки — заберёте без очереди</div>
+</div>
+
+<section id="menu">
+<h2>Меню</h2>
+<p class="note">Добавьте позиции и оформите заказ на вынос — он сразу придёт кофейне в Telegram</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="about">
+<h2>О нас</h2>
+<div class="about">
+<div>
+<p>Мы работаем только с лучшими: в нашей кофейне используется продукт исключительно мировых брендов №1 — кофе illy и чай Dammann.</p>
+<p>Каждый день выбираем для вас самое лучшее — свежая выпечка, авторские лимонады и уютное место, чтобы выдохнуть.</p>
+<p><b style="color:var(--gold2)">We have a coffee for you.</b></p>
+</div>
+<div class="map"><iframe loading="lazy" title="Карта" src="https://www.google.com/maps?q=Hristo+Botev+11/1,+Chisinau&output=embed"></iframe></div>
+</div>
+</section>
+
+<section id="contacts" style="text-align:center">
+<h2>Контакты</h2>
+<p class="note">📍 Кишинёв, Hristo Botev 11/1<br>Часы работы и телефон — уточним у вас</p>
+<div class="btns">
+<a class="btn" href="https://instagram.com/maybecoffee.md" target="_blank" rel="noopener">Instagram</a>
+<a class="btn ghost" href="https://t.me/+6LJOR5I3QUExZDZi" target="_blank" rel="noopener">Telegram</a>
+</div>
+</section>
+
+<footer>© Maybe Coffee · coffee &amp; bakery · Кишинёв</footer>
+
+<div class="cartbar" id="cartbar"><span id="cartcount">0 позиций</span><span>Оформить · <b id="carttotal">0</b> лей →</span></div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const MENU={
+ "Кофе":[
+  ["Эспрессо","illy, 30 мл",30],["Американо","200 мл",35],["Капучино","250 мл, молоко или растительное",45],
+  ["Латте","350 мл",50],["Флэт уайт","двойной эспрессо и молоко",50],["Раф","ванильный или карамельный",55]],
+ "Лимонады":[
+  ["Mojito","мята, лайм, содовая",55],["Maybe Ice Tea","фирменный холодный чай",50],["Limonada Yuzu","юдзу, имбирь",60],
+  ["Limonada Mango","манго, апельсин",60],["Limonada Kiwi","киви, лайм",55],["Limonada Classic","лимон, мята",50]],
+ "Чай":[
+  ["Dammann Earl Grey","чайник 500 мл",50],["Dammann Jasmin","зелёный с жасмином",50],["Фруктовый Dammann","ягоды и фрукты",50]],
+ "Выпечка":[
+  ["Круассан","классический",30],["Круассан с миндалём","",40],["Синнабон","с корицей",40],["Десерт дня","спросите бариста",45]]
+};
+const cart={};let cur=Object.keys(MENU)[0];
+const $=id=>document.getElementById(id);
+const all=()=>Object.values(MENU).flat();
+function price(n){const it=all().find(x=>x[0]===n);return it?it[2]:0}
+function renderTabs(){$('tabs').innerHTML=Object.keys(MENU).map(k=>`<button class="tab ${k===cur?'on':''}" data-k="${k}">${k}</button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.k;renderTabs();renderGrid()})}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function renderGrid(){$('grid').innerHTML=MENU[cur].map(([n,d,p])=>{const q=cart[n]||0;return `<div class="item"><div class="top"><h3>${esc(n)}</h3><span class="pr">${p} лей</span></div><p>${esc(d)}</p><div class="qty" data-n="${esc(n)}">${q?`<button data-a="-">−</button><span>${q}</span><button data-a="+">+</button>`:`<button class="add" data-a="+">+ В заказ</button>`}</div></div>`}).join('');
+ document.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const n=b.parentElement.dataset.n;cart[n]=(cart[n]||0)+(b.dataset.a==='+'?1:-1);if(cart[n]<=0)delete cart[n];renderGrid();renderBar()})}
+function sum(){return Object.entries(cart).reduce((s,[n,q])=>s+price(n)*q,0)}
+function cnt(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderBar(){const c=cnt();$('cartbar').classList.toggle('show',c>0);$('cartcount').textContent=c+' '+(c%10===1&&c%100!==11?'позиция':(c%10>=2&&c%10<=4&&(c%100<10||c%100>=20))?'позиции':'позиций');$('carttotal').textContent=sum()}
+function times(){const o=[];const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+15)/15)*15,0,0);for(let i=0;i<12;i++){o.push(d.toTimeString().slice(0,5));d.setMinutes(d.getMinutes()+15)}return o}
+function openCart(){$('sheet').innerHTML=`<button class="close" id="x">×</button><h3>Заказ на вынос</h3>${Object.entries(cart).map(([n,q])=>`<div class="line"><span>${esc(n)} × ${q}</span><span>${price(n)*q} лей</span></div>`).join('')}<div class="total"><span>Итого</span><span>${sum()} лей</span></div>
+<label>Ваше имя</label><input id="nm" maxlength="40" autocomplete="name">
+<label>Телефон</label><input id="ph" type="tel" placeholder="+373 ..." maxlength="20" autocomplete="tel">
+<label>Заберу в</label><select id="tm"><option>Как можно скорее (~15 мин)</option>${times().map(t=>`<option>${t}</option>`).join('')}</select>
+<label>Комментарий</label><textarea id="cm" rows="2" maxlength="200" placeholder="Например: на растительном молоке"></textarea>
+<div class="err" id="er"></div><button class="btn" style="width:100%" id="send">Отправить заказ</button>`;
+ $('modal').classList.add('show');$('x').onclick=closeM;$('send').onclick=send}
+function closeM(){$('modal').classList.remove('show')}
+function send(){const nm=$('nm').value.trim(),ph=$('ph').value.replace(/[^\d+]/g,'');
+ if(nm.length<2){$('er').textContent='Укажите имя';return}
+ if(ph.replace(/\D/g,'').length<8){$('er').textContent='Укажите телефон, чтобы кофейня могла связаться';return}
+ const msg=`☕ Новый заказ на вынос\n\n${Object.entries(cart).map(([n,q])=>`• ${n} × ${q} — ${price(n)*q} лей`).join('\n')}\n\nИтого: ${sum()} лей\nКлиент: ${nm}, ${ph}\nЗаберёт: ${$('tm').value}${$('cm').value.trim()?'\nКомментарий: '+$('cm').value.trim():''}`;
+ $('sheet').innerHTML=`<button class="close" id="x">×</button><div class="ok"><div class="big">✅</div><h3>Заказ принят!</h3><p style="color:var(--muted)">Так он придёт кофейне в Telegram-бот (в демо-версии заказ никуда не отправляется):</p><div class="tg">${esc(msg)}</div><button class="btn" id="done">Готово</button></div>`;
+ $('x').onclick=closeM;$('done').onclick=()=>{for(const k in cart)delete cart[k];renderGrid();renderBar();closeM()}}
+$('cartbar').onclick=openCart;$('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+renderTabs();renderGrid();renderBar();
+</script>
+</body>
+</html>

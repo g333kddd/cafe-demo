@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maybe Coffee — приложение в Telegram (демо)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f2a1d;--g2:#163a28;--c:#1d4733;--gold:#c9a45c;--gold2:#e4c98a;--cr:#f4ecdc;--mu:#a9b8aa}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;background:#07140d;color:var(--cr);min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
+.phone{width:100%;max-width:430px;min-height:100vh;background:var(--g);position:relative;display:flex;flex-direction:column}
+@media(min-width:520px){body{align-items:center;padding:24px 0}.phone{min-height:860px;height:860px;border-radius:40px;border:10px solid #000;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+ .hint{display:block!important}}
+.hint{display:none;position:fixed;left:24px;top:24px;max-width:260px;color:var(--mu);font-size:14px;line-height:1.5}
+.hint b{color:var(--gold2)}
+.tgbar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0b2016;border-bottom:1px solid rgba(201,164,92,.15)}
+.ava{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:15px;background:var(--g2)}
+.tgbar b{font-size:15px;display:block}.tgbar small{color:var(--mu);font-size:12px}
+.demo{background:var(--gold);color:var(--g);font-size:11px;font-weight:700;text-align:center;padding:4px}
+main{flex:1;overflow-y:auto;padding:16px 16px 140px}
+.hello{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold2);line-height:1.1}
+.sub{color:var(--mu);font-size:13px;margin:4px 0 14px}
+.promo{background:linear-gradient(135deg,#c9a45c,#e4c98a);color:var(--g);border-radius:18px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden}
+.promo b{font-size:17px;display:block}.promo span{font-size:13px}
+.promo:after{content:'🍋';position:absolute;right:12px;top:8px;font-size:46px;opacity:.85}
+.mini{display:flex;gap:10px;margin-bottom:16px}
+.mini div{flex:1;background:var(--g2);border-radius:14px;padding:12px;font-size:12px;color:var(--mu);border:1px solid rgba(201,164,92,.15)}
+.mini b{display:block;color:var(--cr);font-size:15px;margin-bottom:2px}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;background:var(--g2);border:1px solid rgba(201,164,92,.25);color:var(--cr);border-radius:20px;padding:8px 14px;font-size:14px;cursor:pointer}
+.cat.on{background:var(--gold);color:var(--g);border-color:var(--gold);font-weight:600}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{background:var(--c);border-radius:16px;padding:10px;display:flex;flex-direction:column;border:1px solid rgba(201,164,92,.12)}
+.pic{height:86px;border-radius:12px;background:radial-gradient(circle at 50% 60%,#2a5a40,#163a28);display:grid;place-items:center;font-size:42px;margin-bottom:8px}
+.it h4{font-size:14px;font-weight:600;line-height:1.2}
+.it p{color:var(--mu);font-size:11px;margin:2px 0 8px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between}
+.pr{color:var(--gold2);font-weight:700;font-size:14px}
+.add{background:var(--gold);color:var(--g);border:0;border-radius:50%;width:30px;height:30px;font-size:18px;font-weight:700;cursor:pointer}
+.qt{display:flex;align-items:center;gap:6px}
+.qt button{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer}
+.card{background:linear-gradient(160deg,#1f5038,#0f2a1d);border:1px solid var(--gold);border-radius:22px;padding:20px;margin-bottom:16px}
+.card h3{font-family:'Cormorant Garamond',serif;color:var(--gold2);font-size:26px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(201,164,92,.5);display:grid;place-items:center;font-size:20px}
+.st.on{background:var(--gold);border:2px solid var(--gold)}
+.st.gift{border-style:solid;border-color:var(--gold2)}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--gold);width:70%}
+.qr{background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px;color:#111;margin-bottom:16px}
+.qr svg{width:84px;height:84px;flex:none}
+.qr b{font-size:15px}.qr p{font-size:12px;color:#555}
+.hist .h{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(201,164,92,.15);font-size:14px}
+.hist .h span{color:var(--mu)}
+.sec{font-weight:600;margin:6px 0 8px;font-size:15px}
+.line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(201,164,92,.15)}
+.empty{text-align:center;color:var(--mu);padding:50px 10px}
+.empty div{font-size:50px;margin-bottom:10px}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.opt button{background:var(--g2);border:1px solid rgba(201,164,92,.3);color:var(--cr);border-radius:12px;padding:9px 12px;font-size:13px;cursor:pointer}
+.opt button.on{background:var(--gold);color:var(--g);font-weight:600}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(201,164,92,.3);background:var(--g2);color:var(--cr);font:inherit;margin-bottom:10px}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin:12px 0;color:var(--gold2)}
+.bonusline{font-size:13px;color:var(--mu);margin-bottom:8px}
+.main{position:absolute;left:16px;right:16px;bottom:78px;background:var(--gold);color:var(--g);border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;display:none;z-index:5}
+.main.show{display:block}
+nav{position:absolute;bottom:0;left:0;right:0;display:flex;background:#0b2016;border-top:1px solid rgba(201,164,92,.2);padding:8px 0 max(10px,env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mu);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative}
+nav button.on{color:var(--gold2)}
+nav button i{font-style:normal;font-size:20px}
+.badge{position:absolute;top:-4px;right:calc(50% - 20px);background:#e05a47;color:#fff;border-radius:10px;font-size:10px;padding:1px 6px;font-weight:700}
+.ok{text-align:center;padding:30px 4px}
+.ok .big{font-size:60px}
+.ok h3{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold2);margin:8px 0}
+.num{display:inline-block;background:var(--g2);border:1px solid var(--gold);border-radius:12px;padding:10px 18px;font-size:22px;font-weight:700;color:var(--gold2);margin:10px 0}
+.tg{background:#0b2016;border:1px solid rgba(201,164,92,.35);border-radius:14px;padding:12px;font-size:12px;text-align:left;white-space:pre-wrap;margin-top:16px;color:var(--cr)}
+.toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:var(--gold);color:var(--g);padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="hint"><b>Демо мини-приложения для Maybe Coffee.</b><br><br>Так оно откроется у гостя внутри Telegram по кнопке «Меню» в вашем боте — без скачивания.<br><br>Откройте эту ссылку с телефона, чтобы увидеть как в приложении.</div>
+<div class="phone">
+ <div class="tgbar"><div class="ava">☕</div><div><b>Maybe Coffee</b><small>мини-приложение</small></div></div>
+ <div class="demo">ДЕМО · цены и позиции для примера</div>
+ <main id="v"></main>
+ <button class="main" id="mb"></button>
+ <nav id="nav">
+  <button data-t="home" class="on"><i>☕</i>Меню</button>
+  <button data-t="bonus"><i>🎁</i>Бонусы</button>
+  <button data-t="cart"><i>🛍</i>Заказ<span class="badge" id="bd" style="display:none">0</span></button>
+ </nav>
+ <div class="toast" id="toast"></div>
+</div>
+<script>
+const tg=window.Telegram&&Telegram.WebApp; if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#0b2016');tg.setBackgroundColor('#0f2a1d')}catch(e){}}
+const MENU={
+ "Кофе":[["Эспрессо","illy, 30 мл",30,"☕"],["Американо","200 мл",35,"☕"],["Капучино","250 мл",45,"☕"],["Латте","350 мл",50,"🥛"],["Флэт уайт","двойной эспрессо",50,"☕"],["Раф","ваниль / карамель",55,"🍮"]],
+ "Лимонады":[["Mojito","мята, лайм",55,"🍃"],["Maybe Ice Tea","фирменный",50,"🧊"],["Yuzu","юдзу, имбирь",60,"🍋"],["Mango","манго, апельсин",60,"🥭"],["Kiwi","киви, лайм",55,"🥝"],["Classic","лимон, мята",50,"🍋"]],
+ "Чай":[["Earl Grey","Dammann, 500 мл",50,"🫖"],["Jasmin","Dammann, зелёный",50,"🫖"],["Фруктовый","Dammann",50,"🫖"]],
+ "Выпечка":[["Круассан","классический",30,"🥐"],["Миндальный круассан","",40,"🥐"],["Синнабон","с корицей",40,"🧁"],["Десерт дня","спросите бариста",45,"🍰"]]
+};
+const ALL=Object.values(MENU).flat(), P=n=>ALL.find(x=>x[0]===n)[2];
+const cart={}; let cat="Кофе", tab="home", when="Через 15 мин", useBonus=false; let stamps=7;
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0), sum=()=>Object.entries(cart).reduce((s,[n,q])=>s+P(n)*q,0);
+function haptic(){try{tg&&tg.HapticFeedback.impactOccurred('light')}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1400)}
+function mod(n,d){cart[n]=(cart[n]||0)+d;if(cart[n]<=0)delete cart[n];haptic();if(d>0)toast('Добавлено: '+n);render()}
+function home(){return `<div class="hello">Доброе утро ☀️</div><div class="sub">Hristo Botev 11/1 · заберите без очереди</div>
+<div class="promo"><b>−10% на лимонады</b><span>до 12:00 каждый день · акция для примера</span></div>
+<div class="mini"><div><b>${stamps}/10</b>кофе до подарка</div><div><b>~15 мин</b>время готовности</div></div>
+<div class="cats">${Object.keys(MENU).map(k=>`<button class="cat ${k===cat?'on':''}" data-c="${k}">${k}</button>`).join('')}</div>
+<div class="list">${MENU[cat].map(([n,d,p,e])=>{const q=cart[n]||0;return `<div class="it"><div class="pic">${e}</div><h4>${esc(n)}</h4><p>${esc(d)}</p><div class="row"><span class="pr">${p} лей</span>${q?`<div class="qt"><button data-m="${esc(n)}" data-d="-1">−</button><b>${q}</b><button data-m="${esc(n)}" data-d="1">+</button></div>`:`<button class="add" data-m="${esc(n)}" data-d="1">+</button>`}</div></div>`}).join('')}</div>`}
+function qrsvg(){let s='';let x=12345;const inF=(i,j)=>(i<8&&j<8)||(i<8&&j>12)||(i>12&&j<8);
+ for(let i=0;i<21;i++)for(let j=0;j<21;j++){x=(x*1103515245+12345)&0x7fffffff;if(!inF(i,j)&&((x>>8)&1))s+=`<rect x="${j}" y="${i}" width="1" height="1"/>`}
+ for(const [a,b] of [[0,0],[0,14],[14,0]])s+=`<rect x="${b}" y="${a}" width="7" height="7"/><rect x="${b+1}" y="${a+1}" width="5" height="5" fill="#fff"/><rect x="${b+2}" y="${a+2}" width="3" height="3"/>`;
+ return `<svg viewBox="0 0 21 21" shape-rendering="crispEdges">${s}</svg>`}
+function bonus(){return `<div class="card"><h3>Бонусная карта</h3><div style="color:var(--mu);font-size:13px">Каждый 10-й кофе — в подарок</div>
+<div class="stamps">${Array.from({length:10},(_,i)=>`<div class="st ${i<stamps?'on':''} ${i===9?'gift':''}">${i<stamps?'☕':(i===9?'🎁':'')}</div>`).join('')}</div>
+<div class="bar"><i style="width:${stamps*10}%"></i></div><div style="font-size:13px">Ещё <b>${10-stamps}</b> ${10-stamps===1?'кофе':'кофе'} — и следующий бесплатно</div></div>
+<div class="qr">${qrsvg()}<div><b>Ваш код гостя</b><p>Покажите бариста при оплате — штамп поставится автоматически</p></div></div>
+<div class="sec">История</div><div class="hist">
+<div class="h">Капучино<span>вчера · +1 ☕</span></div><div class="h">Латте + круассан<span>20 дек · +1 ☕</span></div><div class="h">Mojito<span>18 дек</span></div></div>`}
+function cartV(){if(!cnt())return `<div class="empty"><div>🛍</div>Корзина пуста<br>Добавьте напитки из меню</div>`;
+ const disc=useBonus?Math.min(...Object.keys(cart).filter(n=>MENU["Кофе"].some(x=>x[0]===n)).map(P),Infinity):0;const d=isFinite(disc)?disc:0;
+ return `<div class="sec">Ваш заказ на вынос</div>${Object.entries(cart).map(([n,q])=>`<div class="line"><div>${esc(n)}<div style="color:var(--mu);font-size:12px">${P(n)} лей</div></div><div class="qt"><button data-m="${esc(n)}" data-d="-1">−</button><b>${q}</b><button data-m="${esc(n)}" data-d="1">+</button></div></div>`).join('')}
+<div class="sec" style="margin-top:14px">Когда заберёте</div><div class="opt">${['Через 15 мин','Через 30 мин','Через 1 час'].map(w=>`<button class="${w===when?'on':''}" data-w="${w}">${w}</button>`).join('')}</div>
+<input id="nm" placeholder="Ваше имя" maxlength="40"><textarea id="cm" rows="2" maxlength="150" placeholder="Комментарий: например, на растительном молоке"></textarea>
+<label class="bonusline"><input type="checkbox" id="ub" ${useBonus?'checked':''} style="width:auto;margin:0 6px 0 0;vertical-align:middle">Списать подарочный кофе (доступно при 10/10)</label>
+<div class="tot"><span>Итого</span><span>${sum()-d} лей</span></div>`}
+let lastOrder=null;
+function okV(){const o=lastOrder;return `<div class="ok"><div class="big">✅</div><h3>Заказ принят!</h3><div style="color:var(--mu)">Номер заказа</div><div class="num">№ ${o.no}</div><div>Будет готов <b>${o.when.toLowerCase()}</b></div><div style="color:var(--mu);font-size:13px;margin-top:6px">+${o.st} ☕ на бонусную карту</div>
+<div class="tg">Так заказ мгновенно приходит кофейне в Telegram:\n\n${esc(o.msg)}</div></div>`}
+function render(){const v=$('v');v.innerHTML=tab==='home'?home():tab==='bonus'?bonus():tab==='ok'?okV():cartV();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab||(tab==='ok'&&b.dataset.t==='cart')));
+ const c=cnt();$('bd').style.display=c?'block':'none';$('bd').textContent=c;
+ const mb=$('mb');
+ if(tab==='home'&&c){mb.textContent=`Корзина · ${sum()} лей`;mb.classList.add('show');mb.onclick=()=>go('cart')}
+ else if(tab==='cart'&&c){mb.textContent='Оформить заказ';mb.classList.add('show');mb.onclick=order}
+ else if(tab==='ok'){mb.textContent='Вернуться в меню';mb.classList.add('show');mb.onclick=()=>go('home')}
+ else mb.classList.remove('show');
+ v.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;render()});
+ v.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mod(b.dataset.m,+b.dataset.d));
+ v.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{when=b.dataset.w;render()});
+ const ub=$('ub');if(ub)ub.onchange=()=>{if(stamps<10){ub.checked=false;toast('Нужно 10 штампов — у вас '+stamps)}else{useBonus=ub.checked;render()}};
+}
+function go(t){tab=t;render();$('v').scrollTop=0}
+function order(){const nm=($('nm')&&$('nm').value.trim())||'';if(nm.length<2){toast('Укажите имя');$('nm').focus();return}
+ const cm=$('cm').value.trim();const no=Math.floor(100+Math.random()*900);const coffees=Object.entries(cart).filter(([n])=>MENU["Кофе"].some(x=>x[0]===n)).reduce((a,[,q])=>a+q,0);
+ const msg=`🆕 Заказ №${no} · на вынос\n${Object.entries(cart).map(([n,q])=>`• ${n} × ${q} — ${P(n)*q} лей`).join('\n')}\n\nИтого: ${sum()} лей\nГость: ${nm}\nЗаберёт: ${when.toLowerCase()}${cm?'\nКомментарий: '+cm:''}`;
+ lastOrder={no,when,msg,st:coffees};stamps=Math.min(10,stamps+coffees);for(const k in cart)delete cart[k];haptic();go('ok')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+render();
+</script>
+</body>
+</html>

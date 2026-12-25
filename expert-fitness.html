@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXPERT Premium Fitness — Тирасполь (демо)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c; --panel:#141416; --panel2:#1c1c1f; --line:#2a2a2e;
+    --red:#e3242b; --red2:#ff3b41; --text:#f4f4f5; --muted:#a1a1aa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+  h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:28px}
+  section{padding:72px 0;border-top:1px solid var(--line)}
+
+  .demo-bar{background:var(--red);color:#fff;text-align:center;font-size:13px;padding:6px 12px;font-weight:600}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:Oswald;font-size:24px;font-weight:700;letter-spacing:1px}
+  .logo svg{width:34px;height:34px}
+  .logo small{font-family:Inter;font-size:10px;color:var(--red2);letter-spacing:2px;display:block;line-height:1}
+  .menu{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .menu a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px Inter;border-radius:10px;padding:13px 22px;transition:.15s}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red2)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .nav .btn{padding:10px 16px;font-size:14px}
+
+  .hero{padding:90px 0 80px;position:relative;overflow:hidden;border-top:0}
+  .hero:before{content:"";position:absolute;right:-120px;top:-60px;width:620px;height:620px;background:linear-gradient(135deg,transparent 40%,rgba(227,36,43,.22) 40%,rgba(227,36,43,.22) 55%,transparent 55%);pointer-events:none}
+  .hero .tag{display:inline-block;border:1px solid var(--red);color:var(--red2);font-size:12px;font-weight:700;letter-spacing:2px;padding:5px 10px;border-radius:6px;margin-bottom:18px}
+  .hero h1{font-size:clamp(42px,7vw,84px);line-height:1;margin-bottom:18px}
+  .hero h1 span{color:var(--red)}
+  .hero p{max-width:540px;color:var(--muted);font-size:18px;margin-bottom:30px}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:flex;gap:36px;margin-top:46px;flex-wrap:wrap}
+  .facts b{font-family:Oswald;font-size:30px;display:block}
+  .facts span{color:var(--muted);font-size:13px}
+
+  .grid{display:grid;gap:16px}
+  .dirs{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .dir .ic{width:42px;height:42px;border-radius:10px;background:rgba(227,36,43,.14);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+  .dir h3{font-size:19px;margin-bottom:4px}
+  .dir p{color:var(--muted);font-size:14px}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-top:10px}
+  .pill.in{background:rgba(34,197,94,.14);color:#4ade80}
+  .pill.extra{background:rgba(234,179,8,.14);color:#facc15}
+
+  .days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .day{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 16px;border-radius:30px;cursor:pointer;font:600 14px Inter}
+  .day.active{background:var(--red);border-color:var(--red);color:#fff}
+  .slots{display:grid;gap:10px}
+  .slot{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .slot .t{font-family:Oswald;font-size:22px;color:var(--red2)}
+  .slot .n{font-weight:600}
+  .slot .c{color:var(--muted);font-size:13px}
+  .slot .btn{padding:9px 14px;font-size:13px}
+
+  .trainers{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .tr{text-align:center}
+  .av{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:700 26px Oswald;background:linear-gradient(135deg,var(--red),#7f1d1d)}
+  .tr b{display:block}
+  .tr span{color:var(--muted);font-size:13px}
+
+  .prices{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .price{position:relative}
+  .price.hot{border-color:var(--red)}
+  .price.hot:after{content:"ХИТ";position:absolute;top:14px;right:14px;background:var(--red);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+  .price h3{font-size:20px}
+  .price .sum{font:700 38px Oswald;margin:10px 0}
+  .price .sum small{font:500 15px Inter;color:var(--muted)}
+  .price ul{list-style:none;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .price li{padding:4px 0}
+  .price li:before{content:"✓ ";color:var(--red2)}
+  .price .btn{width:100%}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+
+  .gift{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,#1a0a0b,#2a0e10);border:1px solid #4a1517;border-radius:16px;padding:30px}
+  .gift h3{font-size:26px}
+
+  .bot-grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:32px;align-items:start}
+  .phone{background:#000;border:10px solid #222;border-radius:36px;overflow:hidden;height:640px;display:flex;flex-direction:column}
+  .tg-head{background:#17212b;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .tg-head .ava{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .tg-head .ava svg{width:26px;height:26px}
+  .tg-head b{font-size:15px;display:block}
+  .tg-head span{font-size:12px;color:#7d8b99}
+  .chat{flex:1;overflow-y:auto;padding:14px 10px;background:#0e1621;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:84%;padding:8px 11px;border-radius:12px;font-size:14px;white-space:pre-line}
+  .msg.bot{background:#182533;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.me{background:#2b5278;align-self:flex-end;border-bottom-right-radius:4px}
+  .kb{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%}
+  .kb button{background:#24384d;color:#cfe3f5;border:0;border-radius:8px;padding:8px 11px;font:500 13px Inter;cursor:pointer}
+  .kb button:hover{background:#2f4b66}
+  .kb button:disabled{opacity:.45;cursor:default}
+  .bot-side h3{font-size:22px;margin-bottom:10px}
+  .feat{display:flex;gap:12px;margin-bottom:16px}
+  .feat .ic{flex:none;width:36px;height:36px;border-radius:9px;background:rgba(227,36,43,.14);display:grid;place-items:center}
+  .feat p{color:var(--muted);font-size:14px}
+  .admin{margin-top:22px}
+  .admin h4{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .adm-list{display:grid;gap:8px}
+  .adm-row{display:flex;justify-content:space-between;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .adm-row .w{color:#facc15;font-weight:600}
+  .adm-row.new{border-color:var(--red);animation:pop .4s}
+  @keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  form .row{display:grid;gap:6px;margin-bottom:14px}
+  label{font-size:13px;color:var(--muted)}
+  input,select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 14px;font:15px Inter;width:100%}
+  input:focus,select:focus{outline:none;border-color:var(--red)}
+  .err{color:var(--red2);font-size:13px;min-height:18px}
+  .ok{display:none;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35);border-radius:12px;padding:16px;margin-top:6px}
+  .ok pre{white-space:pre-wrap;font:13px/1.5 Inter;color:#d1fae5;margin-top:8px;background:#0e1621;border-radius:8px;padding:10px}
+
+  .map iframe{width:100%;height:300px;border:0;border-radius:14px;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
+  .contacts{display:grid;gap:12px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+
+  @media(max-width:860px){
+    .menu{display:none}
+    .bot-grid,.form-grid{grid-template-columns:1fr}
+    .phone{height:560px}
+    .slot{grid-template-columns:64px 1fr}
+    .slot .btn{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Демо-версия сайта для EXPERT · фото, цены и тексты заменим на ваши</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40"><path d="M4 6 L20 20 L4 34 L12 34 L28 20 L12 6Z" fill="#fff"/><path d="M24 8 L36 20 L24 32 L30 32 L40 20 L30 8Z" fill="#e3242b"/></svg>
+      <div>EXPERT<small>PREMIUM FITNESS</small></div>
+    </a>
+    <nav class="menu">
+      <a href="#dirs">Направления</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#prices">Абонементы</a>
+      <a href="#bot">Telegram-бот</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#trial" class="btn btn-red">Пробная тренировка</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="tag">ТРЕНАЖЁРНЫЙ ЗАЛ · ТИРАСПОЛЬ</div>
+    <h1>Тренируйся<br>как <span>эксперт</span></h1>
+    <p>Современный тренажёрный зал и групповые программы с топовыми тренерами. Групповые направления уже входят в стоимость абонемента.</p>
+    <div class="ctas">
+      <a href="#trial" class="btn btn-red">Записаться на пробную</a>
+      <a href="#schedule" class="btn btn-ghost">Расписание групповых</a>
+    </div>
+    <div class="facts">
+      <div><b>11+</b><span>групповых направлений</span></div>
+      <div><b>6</b><span>тренеров</span></div>
+      <div><b>3 000+</b><span>подписчиков в Instagram</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="dirs">
+  <div class="wrap">
+    <h2>Направления</h2>
+    <p class="sub">Зелёная метка — входит в абонемент, жёлтая — оплачивается отдельно.</p>
+    <div class="grid dirs" id="dirGrid"></div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2>Расписание групповых</h2>
+    <p class="sub">Выберите день и запишитесь на занятие в один клик.</p>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots"></div>
+  </div>
+</section>
+
+<section id="trainers">
+  <div class="wrap">
+    <h2>Тренеры</h2>
+    <p class="sub">Фото и описания тренеров добавим из ваших материалов.</p>
+    <div class="grid trainers" id="trGrid"></div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Абонементы</h2>
+    <p class="sub">Выберите формат — администратор свяжется с вами и всё оформит.</p>
+    <div class="grid prices">
+      <div class="card price">
+        <h3>Разовое посещение</h3>
+        <div class="sum">60 <small>руб.</small></div>
+        <ul><li>Тренажёрный зал</li><li>Групповое занятие</li><li>Без обязательств</li></ul>
+        <button class="btn btn-ghost" data-plan="Разовое посещение">Выбрать</button>
+      </div>
+      <div class="card price hot">
+        <h3>Месяц безлимит</h3>
+        <div class="sum">400 <small>руб.</small></div>
+        <ul><li>Зал без ограничений</li><li>Все групповые, кроме TRX и Aerostretching</li><li>Вводная тренировка</li></ul>
+        <button class="btn btn-red" data-plan="Месяц безлимит">Выбрать</button>
+      </div>
+      <div class="card price">
+        <h3>3 месяца</h3>
+        <div class="sum">1 050 <small>руб.</small></div>
+        <ul><li>Всё из месячного</li><li>Заморозка до 14 дней</li><li>Выгоднее на 150 руб.</li></ul>
+        <button class="btn btn-ghost" data-plan="3 месяца">Выбрать</button>
+      </div>
+    </div>
+    <p class="note">* Цены в демо примерные — подставим ваши актуальные.</p>
+    <div class="gift" style="margin-top:28px">
+      <div>
+        <h3>Подарочные сертификаты</h3>
+        <p style="color:var(--muted)">Лучший подарок на Новый год — абонемент в EXPERT. Оформите заявку, и мы подготовим сертификат.</p>
+      </div>
+      <button class="btn btn-red" data-plan="Подарочный сертификат">Заказать сертификат</button>
+    </div>
+  </div>
+</section>
+
+<section id="bot">
+  <div class="wrap">
+    <h2>Telegram-бот EXPERT</h2>
+    <p class="sub">Нажимайте кнопки в телефоне — так бот будет работать для ваших клиентов.</p>
+    <div class="bot-grid">
+      <div class="phone">
+        <div class="tg-head">
+          <div class="ava"><svg viewBox="0 0 40 40"><path d="M4 6 L20 20 L4 34 L12 34 L28 20 L12 6Z" fill="#111"/><path d="M24 8 L36 20 L24 32 L30 32 L40 20 L30 8Z" fill="#e3242b"/></svg></div>
+          <div><b>EXPERT Fitness Bot</b><span>бот</span></div>
+        </div>
+        <div class="chat" id="chat"></div>
+      </div>
+      <div class="bot-side">
+        <h3>Что умеет бот</h3>
+        <div class="feat"><div class="ic">📝</div><div><b>Запись на пробную и групповые</b><p>Клиент выбирает направление, день и время — без звонков и переписки.</p></div></div>
+        <div class="feat"><div class="ic">⏰</div><div><b>Напоминания</b><p>За день до занятия и за 3 дня до окончания абонемента — с кнопкой «Продлить».</p></div></div>
+        <div class="feat"><div class="ic">📣</div><div><b>Рассылка акций</b><p>Одно сообщение — и все клиенты узнают о скидке или новом направлении.</p></div></div>
+        <div class="feat"><div class="ic">👤</div><div><b>Для администратора</b><p>Все записи приходят в Telegram, плюс список тех, у кого скоро заканчивается абонемент.</p></div></div>
+
+        <div class="admin">
+          <h4>Так это видит администратор</h4>
+          <div class="adm-list" id="admList">
+            <div class="adm-row"><span>Анна К. · Зумба · Пн 19:00</span><span>запись</span></div>
+            <div class="adm-row"><span>Дмитрий С. · абонемент «Месяц»</span><span class="w">осталось 2 дня</span></div>
+            <div class="adm-row"><span>Олег П. · пробная · Сб 12:00</span><span>запись</span></div>
+            <div class="adm-row"><span>Мария Л. · абонемент «3 месяца»</span><span class="w">осталось 3 дня</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="wrap form-grid">
+    <div>
+      <h2>Пробная тренировка</h2>
+      <p class="sub">Оставьте заявку — администратор получит её в Telegram и подтвердит время.</p>
+      <form id="trialForm" novalidate>
+        <div class="row"><label for="fName">Имя</label><input id="fName" placeholder="Как к вам обращаться"></div>
+        <div class="row"><label for="fPhone">Телефон</label><input id="fPhone" placeholder="0777 12 345" inputmode="tel"></div>
+        <div class="row"><label for="fDir">Что интересует</label><select id="fDir"></select></div>
+        <div class="row"><label for="fWhen">Когда удобно</label>
+          <select id="fWhen"><option>Утро (до 12:00)</option><option>День (12:00–17:00)</option><option selected>Вечер (после 17:00)</option><option>Выходные</option></select>
+        </div>
+        <div class="err" id="fErr"></div>
+        <button class="btn btn-red" type="submit" style="width:100%">Отправить заявку</button>
+      </form>
+      <div class="ok" id="fOk">
+        <b>✅ Заявка отправлена!</b> Администратор свяжется с вами в ближайшее время.
+        <div style="font-size:13px;color:var(--muted);margin-top:8px">Вот что пришло администратору в Telegram:</div>
+        <pre id="fMsg"></pre>
+      </div>
+    </div>
+    <div id="contacts" class="contacts">
+      <h2>Контакты</h2>
+      <div class="card">📍 Тирасполь, ул. Карла Либкнехта, 98а</div>
+      <div class="card">📞 Телефон и часы работы — добавим ваши</div>
+      <a class="card" href="https://www.instagram.com/expert_fitness_pmr/" target="_blank" rel="noopener">📸 Instagram: @expert_fitness_pmr</a>
+      <div class="map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Karl+Liebknecht+98a,+Tiraspol&output=embed" title="Карта"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>© EXPERT Premium Fitness, Тирасполь · Демо-сайт</footer>
+
+<script>
+const DIRS = [
+  {n:'Тренажёрный зал', d:'Современные тренажёры и свободные веса', ic:'🏋️', in:true},
+  {n:'Кикбоксинг', d:'Техника, выносливость и сброс стресса — Евгений', ic:'🥊', in:true},
+  {n:'Женский кикбоксинг', d:'Отдельная группа для девушек — Евгений', ic:'🥊', in:true},
+  {n:'Body Pump', d:'Силовая со штангой под музыку — Яна', ic:'💪', in:true},
+  {n:'Кроссфит Lady', d:'Функциональный тренинг для девушек — Алина', ic:'⚡', in:true},
+  {n:'Step-aerobics', d:'Кардио на степ-платформах — Ирина', ic:'👟', in:true},
+  {n:'Зумба', d:'Танцевальный фитнес — Александра', ic:'💃', in:true},
+  {n:'Растяжка', d:'Гибкость и восстановление — Ирина', ic:'🧘', in:true},
+  {n:'TRX', d:'Тренировки с петлями — Лариса', ic:'🔗', in:false},
+  {n:'Aerostretching', d:'Растяжка в гамаках — Ирина', ic:'🪢', in:false},
+  {n:'Детский фитнес 7–11', d:'Игровые тренировки для детей — Яна', ic:'🧒', in:true},
+  {n:'Детский фитнес 12–16', d:'Подростковые тренировки — Ирина', ic:'🧑', in:true},
+];
+
+const DAYS = ['Понедельник','Вторник','Среда','Четверг','Пятница'];
+const SHORT = ['Пн','Вт','Ср','Чт','Пт'];
+const SCHED = {
+  0:[['17:00','Кикбоксинг','Евгений'],['18:00','Body Pump','Яна'],['19:00','Зумба','Александра'],['20:00','Aerostretching','Ирина','$']],
+  1:[['15:00','Детский фитнес 7–11','Яна'],['17:00','Детский фитнес 12–16','Ирина'],['18:00','Кроссфит Lady','Алина'],['19:00','TRX','Лариса','$']],
+  2:[['17:00','Кикбоксинг','Евгений'],['18:00','Step-aerobics','Ирина'],['19:00','Растяжка','Ирина'],['20:00','Женский кикбоксинг','Евгений']],
+  3:[['15:00','Детский фитнес 7–11','Яна'],['17:00','Детский фитнес 12–16','Ирина'],['18:00','Кроссфит Lady','Алина'],['19:00','TRX','Лариса','$']],
+  4:[['17:00','Кикбоксинг','Евгений'],['18:00','Body Pump','Яна'],['19:00','Зумба','Александра'],['20:00','Aerostretching','Ирина','$']],
+};
+const TRAINERS = [
+  ['Евгений','Кикбоксинг'],['Яна','Body Pump, детский фитнес'],['Ирина','Step, растяжка, Aerostretching'],
+  ['Алина','Кроссфит Lady'],['Александра','Зумба'],['Лариса','TRX'],
+];
+
+// Направления
+document.getElementById('dirGrid').innerHTML = DIRS.map(x=>`
+  <div class="card dir"><div class="ic">${x.ic}</div><h3>${x.n}</h3><p>${x.d}</p>
+  <span class="pill ${x.in?'in':'extra'}">${x.in?'Входит в абонемент':'Оплачивается отдельно'}</span></div>`).join('');
+
+// Тренеры
+document.getElementById('trGrid').innerHTML = TRAINERS.map(([n,s])=>`
+  <div class="card tr"><div class="av">${n[0]}</div><b>${n}</b><span>${s}</span></div>`).join('');
+
+// Расписание
+const daysEl = document.getElementById('days'), slotsEl = document.getElementById('slots');
+let curDay = Math.min(Math.max(new Date().getDay()-1,0),4);
+function renderDays(){
+  daysEl.innerHTML = DAYS.map((d,i)=>`<button class="day ${i===curDay?'active':''}" data-i="${i}">${d}</button>`).join('');
+}
+function renderSlots(){
+  slotsEl.innerHTML = SCHED[curDay].map(([t,n,c,p])=>`
+    <div class="slot"><div class="t">${t}</div>
+      <div><div class="n">${n}${p?' <span class="pill extra" style="margin:0 0 0 6px">доплата</span>':''}</div><div class="c">Тренер: ${c}</div></div>
+      <button class="btn btn-red" data-book="${n}|${DAYS[curDay]} ${t}">Записаться</button></div>`).join('');
+}
+daysEl.addEventListener('click',e=>{const b=e.target.closest('.day'); if(!b) return; curDay=+b.dataset.i; renderDays(); renderSlots();});
+slotsEl.addEventListener('click',e=>{
+  const b=e.target.closest('[data-book]'); if(!b) return;
+  const [n,w]=b.dataset.book.split('|');
+  setDir(n); document.getElementById('fWhen').insertAdjacentHTML('afterbegin',`<option selected>${w}</option>`);
+  document.getElementById('trial').scrollIntoView();
+});
+renderDays(); renderSlots();
+
+// Форма
+const fDir = document.getElementById('fDir');
+fDir.innerHTML = ['Пробная тренировка в зале',...DIRS.slice(1).map(x=>x.n),'Абонемент','Подарочный сертификат'].map(x=>`<option>${x}</option>`).join('');
+function setDir(v){
+  if(![...fDir.options].some(o=>o.value===v)) fDir.insertAdjacentHTML('beforeend',`<option>${v}</option>`);
+  fDir.value=v;
+}
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
+  setDir(b.dataset.plan==='Подарочный сертификат'?'Подарочный сертификат':'Абонемент: '+b.dataset.plan);
+  document.getElementById('trial').scrollIntoView();
+}));
+document.getElementById('trialForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fName').value.trim();
+  const phone=document.getElementById('fPhone').value.trim();
+  const err=document.getElementById('fErr');
+  if(name.length<2){err.textContent='Укажите имя';return}
+  if(phone.replace(/\D/g,'').length<6){err.textContent='Укажите телефон';return}
+  err.textContent='';
+  const when=document.getElementById('fWhen').value;
+  document.getElementById('fMsg').textContent =
+    `🔔 Новая заявка с сайта\n👤 ${name}\n📞 ${phone}\n🏋️ ${fDir.value}\n🕐 ${when}`;
+  e.target.style.display='none';
+  document.getElementById('fOk').style.display='block';
+  addAdmin(`${name} · ${fDir.value} · ${when}`,'с сайта');
+});
+
+// Админ-лента
+function addAdmin(text,tag){
+  const l=document.getElementById('admList');
+  l.insertAdjacentHTML('afterbegin',`<div class="adm-row new"><span>${text.replace(/</g,'&lt;')}</span><span>${tag}</span></div>`);
+}
+
+// Бот
+const chat=document.getElementById('chat');
+const state={dir:null,day:null,time:null};
+function botSay(text,buttons){
+  setTimeout(()=>{
+    chat.insertAdjacentHTML('beforeend',`<div class="msg bot">${text}</div>`);
+    if(buttons){
+      const kb=document.createElement('div'); kb.className='kb';
+      buttons.forEach(([label,fn])=>{
+        const b=document.createElement('button'); b.textContent=label;
+        b.onclick=()=>{kb.querySelectorAll('button').forEach(x=>x.disabled=true); meSay(label); fn();};
+        kb.appendChild(b);
+      });
+      chat.appendChild(kb);
+    }
+    chat.scrollTop=chat.scrollHeight;
+  },450);
+}
+function meSay(t){chat.insertAdjacentHTML('beforeend',`<div class="msg me">${t}</div>`);chat.scrollTop=chat.scrollHeight;}
+function mainMenu(){
+  botSay('Что вас интересует?',[
+    ['📝 Записаться на пробную',trialFlow],
+    ['📅 Расписание',showSchedule],
+    ['💳 Мой абонемент',mySub],
+    ['🔥 Акции',promo],
+  ]);
+}
+function trialFlow(){
+  botSay('Выберите направление:',[
+    ['🏋️ Тренажёрный зал',()=>pickDir('Тренажёрный зал')],
+    ['🥊 Кикбоксинг',()=>pickDir('Кикбоксинг')],
+    ['💃 Зумба',()=>pickDir('Зумба')],
+    ['💪 Body Pump',()=>pickDir('Body Pump')],
+    ['⚡ Кроссфит Lady',()=>pickDir('Кроссфит Lady')],
+  ]);
+}
+function pickDir(d){
+  state.dir=d;
+  const opts=[];
+  for(let i=0;i<5;i++){
+    const s=SCHED[i].find(x=>x[1]===d);
+    if(d==='Тренажёрный зал') opts.push([SHORT[i]+' 10:00',()=>pickTime(SHORT[i],'10:00')], [SHORT[i]+' 18:00',()=>pickTime(SHORT[i],'18:00')]);
+    else if(s) opts.push([SHORT[i]+' '+s[0],()=>pickTime(SHORT[i],s[0])]);
+  }
+  botSay(`${d} — отличный выбор! Когда удобно?`,opts.slice(0,6));
+}
+function pickTime(day,time){
+  state.day=day; state.time=time;
+  botSay(`Записываю: ${state.dir}, ${day} в ${time}.\nКак вас зовут?`,[
+    ['Отправить имя «Максим»',()=>{
+      botSay(`✅ Готово, Максим!\nВы записаны: ${state.dir}, ${day} в ${time}.\nНапомню за день до занятия. Возьмите с собой форму и воду 💧`);
+      addAdmin(`Максим · ${state.dir} · ${day} ${time}`,'из бота');
+      setTimeout(mainMenu,900);
+    }],
+  ]);
+}
+function showSchedule(){
+  const t=SCHED[curDay].map(x=>`${x[0]} — ${x[1]} (${x[2]})`).join('\n');
+  botSay(`📅 ${DAYS[curDay]}:\n${t}`);
+  setTimeout(mainMenu,700);
+}
+function mySub(){
+  botSay('💳 Ваш абонемент: «Месяц безлимит»\nДействует до 28.12 — осталось 3 дня.\n\nПродлить сейчас и не потерять ритм? 💪',[
+    ['🔁 Продлить',()=>{botSay('Отлично! Администратор уже получил заявку на продление и свяжется с вами.'); addAdmin('Максим · продление «Месяц безлимит»','продление'); setTimeout(mainMenu,900);}],
+    ['⬅️ Назад',mainMenu],
+  ]);
+}
+function promo(){
+  botSay('🔥 Акции EXPERT:\n• Подарочные сертификаты к Новому году\n• Приведи друга — неделя в подарок\n\n(Акции рассылаются всем клиентам бота одним сообщением)');
+  setTimeout(mainMenu,800);
+}
+botSay('👋 Привет! Это бот тренажёрного зала EXPERT, Тирасполь.\nЗдесь можно записаться на тренировку, посмотреть расписание и продлить абонемент.');
+setTimeout(mainMenu,500);
+</script>
+</body>
+</html>
